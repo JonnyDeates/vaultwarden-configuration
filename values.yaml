@@ -1,0 +1,192 @@
+adminRateLimitMaxBurst: '3'
+adminRateLimitSeconds: '300'
+adminToken:
+  existingSecret: ''
+  existingSecretKey: ''
+  value: >-
+    $argon2id$v=19$m=19456,t=2,p=1$Vkx1VkE4RmhDMUhwNm9YVlhPQkVOZk1Yc1duSDdGRVYzd0Y5ZkgwaVg0Yz0$PK+h1ANCbzzmEKaiQfCjWw+hWFaMKvLhG2PjRanH5Kk
+affinity: {}
+commonAnnotations: {}
+commonLabels: {}
+configMapAnnotations: {}
+database:
+  connectionRetries: 15
+  dbName: ''
+  existingSecret: ''
+  existingSecretKey: ''
+  existingSecretPasswordKey: password
+  existingSecretUserKey: username
+  host: ''
+  maxConnections: 10
+  password: ''
+  port: ''
+  type: default
+  uriOverride: ''
+  username: ''
+dnsConfig: {}
+domain: ''
+duo:
+  existingSecret: ''
+  hostname: ''
+  iKey: ''
+  sKey:
+    existingSecretKey: ''
+    value: ''
+emailChangeAllowed: 'true'
+emergencyAccessAllowed: 'true'
+emergencyNotifReminderSched: 0 3 * * * *
+emergencyRqstTimeoutSched: 0 7 * * * *
+enableServiceLinks: true
+eventCleanupSched: 0 10 0 * * *
+eventsDayRetain: ''
+experimentalClientFeatureFlags: null
+extendedLogging: 'true'
+extraObjects: []
+extraVolumeMounts: []
+extraVolumes: []
+fullnameOverride: ''
+hibpApiKey: ''
+iconBlacklistNonGlobalIps: 'true'
+iconRedirectCode: '302'
+iconService: internal
+image:
+  extraSecrets: []
+  extraVars: []
+  extraVarsCM: ''
+  extraVarsSecret: ''
+  pullPolicy: IfNotPresent
+  pullSecrets: []
+  registry: docker.io
+  repository: vaultwarden/server
+  tag: 1.34.3-alpine
+ingress:
+  additionalAnnotations: {}
+  additionalHostnames: []
+  class: nginx
+  customHeadersConfigMap: {}
+  enabled: false
+  hostname: warden.contoso.com
+  labels: {}
+  nginxAllowList: ''
+  nginxIngressAnnotations: true
+  path: /
+  pathType: Prefix
+  tls: true
+  tlsSecret: ''
+initContainers: []
+invitationExpirationHours: '120'
+invitationOrgName: Vaultwarden
+invitationsAllowed: true
+ipHeader: X-Real-IP
+livenessProbe:
+  enabled: true
+  failureThreshold: 10
+  initialDelaySeconds: 5
+  path: /alive
+  periodSeconds: 10
+  successThreshold: 1
+  timeoutSeconds: 1
+logTimestampFormat: '%Y-%m-%d %H:%M:%S.%3f'
+logging:
+  logFile: ''
+  logLevel: ''
+nodeSelector: {}
+orgAttachmentLimit: ''
+orgCreationUsers: ''
+orgEventsEnabled: 'false'
+orgGroupsEnabled: 'false'
+podAnnotations: {}
+podDisruptionBudget:
+  enabled: false
+  maxUnavailable: null
+  minAvailable: 1
+podLabels: {}
+podSecurityContext: {}
+priorityClassName: ''
+pushNotifications:
+  enabled: false
+  existingSecret: ''
+  identityUri: https://identity.bitwarden.com
+  installationId:
+    existingSecretKey: ''
+    value: ''
+  installationKey:
+    existingSecretKey: ''
+    value: ''
+  relayUri: https://push.bitwarden.com
+readinessProbe:
+  enabled: true
+  failureThreshold: 3
+  initialDelaySeconds: 5
+  path: /alive
+  periodSeconds: 10
+  successThreshold: 1
+  timeoutSeconds: 1
+replicas: 1
+requireDeviceEmail: 'false'
+resourceType: ''
+resources: {}
+rocket:
+  address: 0.0.0.0
+  port: '8080'
+  workers: '10'
+securityContext: {}
+sendsAllowed: 'true'
+service:
+  annotations: {}
+  ipFamilyPolicy: SingleStack
+  labels: {}
+  sessionAffinity: ''
+  sessionAffinityConfig: {}
+  type: ClusterIP
+serviceAccount:
+  create: true
+  name: vaultwarden-svc
+showPassHint: 'false'
+sidecars: []
+signupDomains: ''
+signupsAllowed: true
+signupsVerify: 'true'
+smtp:
+  acceptInvalidCerts: 'false'
+  acceptInvalidHostnames: 'false'
+  authMechanism: Plain
+  debug: false
+  existingSecret: ''
+  from: ''
+  fromName: ''
+  host: ''
+  password:
+    existingSecretKey: ''
+    value: ''
+  port: 25
+  security: starttls
+  username:
+    existingSecretKey: ''
+    value: ''
+startupProbe:
+  enabled: false
+  failureThreshold: 10
+  initialDelaySeconds: 5
+  path: /alive
+  periodSeconds: 10
+  successThreshold: 1
+  timeoutSeconds: 1
+storage:
+  attachments: {}
+  data: {}
+  existingVolumeClaim: {}
+strategy: {}
+timeZone: ''
+tolerations: []
+trashAutoDeleteDays: ''
+userAttachmentLimit: ''
+userSendLimit: ''
+webVaultEnabled: 'true'
+yubico:
+  clientId: ''
+  existingSecret: ''
+  secretKey:
+    existingSecretKey: ''
+    value: ''
+  server: ''
