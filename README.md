@@ -27,35 +27,15 @@ You might ask, "Why not just use KeePassXC?"
    Before we install the application, we need to lay the foundation. We need a place to store data (PostgreSQL) and a way to handle secure connections (Cert-Manager/Cloudflare).
 
 ### Step 1.1: Ingress and Certificates
-First, ensure you have a secret for your Cloudflare API token so `cert-manager` can perform DNS challenges to issue SSL certificates.
+Certificates and DNS are handled cluster-wide by the
+[`ingress-infra`](https://gitlab.jonnydeates.com/jonnydeates/ingress-infra-helm-chart) chart. It provides the
+`letsencrypt-prod` / `letsencrypt-staging` **ClusterIssuers** (Cloudflare DNS-01, one token stored in the
+`cert-manager` namespace), and a dynamic DNS controller that keeps every Ingress host's A record pointed at
+the cluster.
 
-1. **Create the Cloudflare Secret**: We need a secret named `cloudflare-api-token-secret` with your API key.
-
-    - **Key**: api-token
-    - **Value**: your_super_secure_api_token
-
-2. **Configure the Issuer**: We need a `ClusterIssuer` or a namespace-specific `Issuer` to handle Let's Encrypt certificates. Create a YAML file (e.g., `issuer.yaml`) with the following:
-
-
-```YAML
-apiVersion: cert-manager.io/v1
-kind: Issuer
-metadata:
-  name: letsencrypt
-  namespace: vaultwarden
-spec:
-  acme:
-    server: https://acme-v02.api.letsencrypt.org/directory # Use staging URL for testing first!
-    email: example@email.com
-    privateKeySecretRef:
-      name: letsencrypt
-    solvers:
-      - dns01:
-          cloudflare:
-            apiTokenSecretRef:
-              name: cloudflare-api-token-secret
-              key: api-token
-```
+Nothing needs to be created in the `vaultwarden` namespace: the Ingress just uses the annotation
+`cert-manager.io/cluster-issuer: letsencrypt-prod` (already set in [`values.yaml`](values.yaml)).
+Use `letsencrypt-staging` while testing a fresh install.
 
 ### Step 1.2: The Database (PostgreSQL)
 You need a database user and a database name for Vaultwarden. You have two options here:
@@ -214,10 +194,10 @@ database:
 domain: https://warden.example.com
 ingress:
   additionalAnnotations:
-    cert-manager.io/issuer: letsencrypt # Add this annotation and update it to your issuer
+    cert-manager.io/cluster-issuer: letsencrypt-prod # ClusterIssuer from the ingress-infra chart
   enabled: true # Set to true
   hostname: warden.example.com # Match the domain, but just the hostname
-  tlsSecret: letsencrypt # Update this to match your issue
+  tlsSecret: letsencrypt # Name of the TLS Secret cert-manager creates for this host
 ```
 
 #### 3. SMTP (Email)

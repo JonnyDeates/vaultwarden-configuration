@@ -61,7 +61,7 @@ image:
   tag: 1.34.3-alpine
 ingress:
   additionalAnnotations:
-    cert-manager.io/issuer: letsencrypt # Add this annotation and update it to your issuer
+    cert-manager.io/cluster-issuer: letsencrypt-prod # ClusterIssuer from the ingress-infra chart
   additionalHostnames: []
   class: nginx
   customHeadersConfigMap: {}
@@ -73,7 +73,7 @@ ingress:
   path: /
   pathType: Prefix
   tls: true
-  tlsSecret: letsencrypt # Update this to match your issuer
+  tlsSecret: letsencrypt # Name of the TLS Secret cert-manager creates for this host
 initContainers: []
 invitationExpirationHours: '120'
 invitationOrgName: Vaultwarden
