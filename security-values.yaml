@@ -1,0 +1,23 @@
+# Pod Security "restricted" for the Vaultwarden release (chart vaultwarden/vaultwarden 0.46.4).
+# Apply on top of the release's existing values (which hold secrets, so they are not all in git):
+#   helm upgrade vaultwarden vaultwarden/vaultwarden --version 0.46.4 -n vaultwarden \
+#     --reset-then-reuse-values -f security-values.yaml
+#
+# Runs as uid/gid 1000. The image listens on 8080 (ROCKET_PORT) and only writes under /data;
+# fsGroup 1000 gives that user group read/write on the existing (root-owned) files when mounted.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: ["ALL"]
+# Single pod with a ReadWriteOnce volume: RollingUpdate would wait forever for the old pod to
+# release the volume. Recreate stops the old pod first (~30 s of downtime per rollout).
+strategy:
+  type: Recreate
