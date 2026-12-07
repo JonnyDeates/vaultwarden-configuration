@@ -63,7 +63,7 @@ ingress:
   additionalAnnotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod # ClusterIssuer from the ingress-infra chart
   additionalHostnames: []
-  class: nginx
+  class: rke2-ingress-nginx-migration  # Traefik (ingress-nginx compatibility provider)
   customHeadersConfigMap: {}
   enabled: true
   hostname: warden.example.com # Match the domain, but just the hostname

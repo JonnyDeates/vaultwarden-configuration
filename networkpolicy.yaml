@@ -1,4 +1,4 @@
-# Only the ingress controller may connect to Vaultwarden (the upstream chart has no
+# Only the ingress controller (Traefik) may connect to Vaultwarden (the upstream chart has no
 # NetworkPolicy option, so this is applied by hand):
 #   kubectl --context home-cluster apply -f networkpolicy.yaml
 # Node-local traffic (kubelet probes) is always allowed. Egress is not restricted
@@ -21,6 +21,6 @@ spec:
             matchExpressions:
               - key: app.kubernetes.io/name
                 operator: In
-                values: [rke2-ingress-nginx, rke2-traefik]  # both during the Traefik migration
+                values: [rke2-traefik]  # Traefik (ingress-nginx removed 2026-12-07)
     - from:
         - podSelector: {}
