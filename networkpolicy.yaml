@@ -18,7 +18,9 @@ spec:
             matchLabels:
               kubernetes.io/metadata.name: kube-system
           podSelector:
-            matchLabels:
-              app.kubernetes.io/name: rke2-ingress-nginx
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values: [rke2-ingress-nginx, rke2-traefik]  # both during the Traefik migration
     - from:
         - podSelector: {}
